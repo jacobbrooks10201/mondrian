@@ -153,3 +153,13 @@ Status: active.
   final_rep_k14: 60770 orbits, 235 rational solutions, 0 perfect, 0 unresolved (1147 s). So k>=15 holds by our method.
   Their stated open problem: the least perfect side, somewhere in [5040, 2402400]; side 5040 is open only for k=42.
   Pending: redirect the efforts (the user decides).
+
+[2026-12-16] CORRECTION (novelty). The 42/43-piece squares from the E003 v2 family are NOT new. All 42-piece hits
+(sides 1,366,041,600 / 213,102,489,600 / 994,478,284,800) match entries of platers/mondrian-problem
+perfect/catalogue/irreducible.json exactly, up to D4 (committed 2026-12-13). Every 43-piece hit is a 42-piece entry
+plus one full-side strip (catalogue/bases.csv lists 4,195,699,200). The prior-work check had looked at assembly/bases.csv
+and missed catalogue/. An external reviewer caught it; confirmed by a D4-normalised comparison. README corrected.
+E005 so far: the arm-length scans (24 base ±3, 25a base ±3, 42 family all starts k=42..46, lengths ≤12) found only
+known squares, all with ω ≥ 5. Platers' 20 base sides and 27 catalogue entries all have ω ≥ 5 and contain 7·11,
+so ω ≤ 4 is still open as far as we can tell. Lesson: before claiming novelty, compare D4-normalised against every
+tiling file in the competing repos.

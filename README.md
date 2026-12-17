@@ -1,52 +1,38 @@
-# Perfect Mondrian partitions: new examples and an independent lower bound
+# Perfect Mondrian partitions: an independent check of recent results
 
 A *perfect Mondrian partition* cuts an N×N square into k rectangles with integer sides. All k rectangles have
 the same area, and no two are congruent.
 
-## New perfect Mondrian squares
+> **Correction (2026-12-16).** An earlier version of this README claimed "8 new perfect squares with 42 and 43 pieces".
+> **That was wrong: none of them is new.** Every 42-piece square we found is an exact entry in the catalogue of
+> [platers/mondrian-problem](https://github.com/platers/mondrian-problem) (`perfect/catalogue/irreducible.json`,
+> committed 2026-12-13). Every 43-piece square is one of those plus a single full-side strip; `catalogue/bases.csv`
+> lists side 4,195,699,200, for example. We had checked their repository for prior work but missed the catalogue.
+> An independent reviewer caught the error, and we confirmed it by comparing the tilings up to rotation and reflection.
 
-**Eight new perfect Mondrian squares, with 42 and 43 rectangles.** We vary the staircase lengths of the first known
-example (Ho Kim's 42-piece square, side 1,366,041,600). That gives these squares:
+## What this repository contributes
 
-| Pieces k | Side N | N factored | Staircase lengths (S1-S2-S3-S4) | Certificate |
-|---:|---:|---|---|---|
-| 42 | 1,366,041,600 | 2¹⁰·3²·5²·7²·11² | 5-6-9-7 | [`perfect_k42_5-6-9-7_cscc.txt`](results/perfect_k42_5-6-9-7_cscc.txt) |
-| 42 | 213,102,489,600 | 2¹²·3³·5²·7²·11²·13 | 9-10-5-3 | [`perfect_k42_9-10-5-3_cscc.txt`](results/perfect_k42_9-10-5-3_cscc.txt) |
-| 43 | 4,195,699,200 | 2⁹·3²·5²·7·11²·43 | 5-6-9-8 | [`perfect_k43_5-6-9-8_cscc.txt`](results/perfect_k43_5-6-9-8_cscc.txt) |
-| 43 | 4,195,699,200 | 2⁹·3²·5²·7·11²·43 | 6-6-9-7 | [`perfect_k43_6-6-9-7_cscc.txt`](results/perfect_k43_6-6-9-7_cscc.txt) |
-| 43 | 4,195,699,200 | 2⁹·3²·5²·7·11²·43 | 7-8-7-6 | [`perfect_k43_7-8-7-6_cscc.txt`](results/perfect_k43_7-8-7-6_cscc.txt) |
-| 43 | 4,195,699,200 | 2⁹·3²·5²·7·11²·43 | 8-8-7-5 | [`perfect_k43_8-8-7-5_cscc.txt`](results/perfect_k43_8-8-7-5_cscc.txt) |
-| 43 | 218,176,358,400 | 2¹¹·3²·5²·7·11²·13·43 | 9-10-5-4 | [`perfect_k43_9-10-5-4_cscc.txt`](results/perfect_k43_9-10-5-4_cscc.txt) |
-| 43 | 218,176,358,400 | 2¹¹·3²·5²·7·11²·13·43 | 10-10-5-3 | [`perfect_k43_10-10-5-3_cscc.txt`](results/perfect_k43_10-10-5-3_cscc.txt) |
-
-The original uses lengths 7-8-7-5. The first row rearranges the same 42 rectangles as the original into a different
-layout. The other seven use new rectangles and new side lengths. Renderings of all of them are in [`results/img/`](results/img/).
-
-<img src="results/img/perfect_k43_5-6-9-8_cscc.png" width="420" alt="a new 43-piece perfect Mondrian square">
-
-**Why the construction is rational.** In the 42-piece layout, every staircase band holds a whole number of pieces. At
-those heights the cubic equation that closes the junction gadget degenerates to a linear one, so the solution is
-rational (see `EFFORTS.md`, E001 and E003).
-
-These are new examples, not records. The smallest known perfect square uses 24 pieces, with side 4,435,200
-([platers/mondrian-problem](https://github.com/platers/mondrian-problem)).
-
-## Other results
-
-1. **No perfect partition uses 14 or fewer rectangles.** We checked every possible layout up to 14 pieces:
-   414,499,438 layouts at k=14 alone, including layouts with 4-way crossings. For each one we solved the equal-area
-   equations exactly. None has a solution with integer sides and no congruent pair.
-   This is an *independent confirmation*, by a different method, of part of the stronger claim (k ≥ 24) in
-   [platers/mondrian-problem](https://github.com/platers/mondrian-problem). The previously published bound was
-   k ≥ 9 (Dalfó et al., arXiv 2007.09643). Details: [`results/LOWER_BOUND.md`](results/LOWER_BOUND.md).
+1. **An independent check that no perfect partition uses 14 or fewer rectangles.** We generated every possible layout
+   up to 14 pieces (414,499,438 layouts at k=14 alone, including layouts with 4-way crossings) and solved the
+   equal-area equations exactly for each one. None has a solution with integer sides and no congruent pair.
+   This is weaker than the k ≥ 24 claimed by [platers/mondrian-problem](https://github.com/platers/mondrian-problem).
+   It uses a different method, though, so it independently confirms part of that claim, which has not been reviewed.
+   The previously published bound was k ≥ 9 (Dalfó et al., arXiv 2007.09643).
+   Details: [`results/LOWER_BOUND.md`](results/LOWER_BOUND.md).
 2. **Up to 14 pieces, every equal-area tiling with rational sides is degenerate.** Ignore layouts where two pieces
    are forced to be congruent. Then each such tiling has a 4-way crossing that makes two pieces fit together into a
    rectangle, and those two pieces are congruent.
-3. **Within the family built around the 42-piece example, nothing below 42 pieces is perfect.** We covered all start
-   types and staircase lengths up to 12, with the band heights restricted to whole numbers of pieces. Every rational
-   solution we found has band counts with a1+b1 and a2+b2 in {19, 20, 21}, which forces k between 40 and 44. The 40- and
-   41-piece solutions all contain congruent pairs. This is a negative result for one family under one heuristic, not a
-   general bound.
+3. **Rediscovery, and an explanation of why it works.** Varying the staircase lengths in Ho Kim's 42-piece square
+   independently rediscovers platers' 42-piece catalogue squares (sides 1,366,041,600, 213,102,489,600 and
+   994,478,284,800) and their one-strip 43-piece extensions. Our certificates are in [`results/`](results/). Why the
+   family is rational: every staircase band holds a whole number of pieces, and at those heights the cubic equation
+   that closes the junction gadget degenerates to a linear one (`EFFORTS.md`, E001 and E003).
+4. **A negative result for that family below 42 pieces.** We covered all start types and staircase lengths up to 12,
+   with band heights restricted to whole numbers of pieces. Every rational solution has band counts with a1+b1 and
+   a2+b2 in {19, 20, 21}, which forces k between 40 and 44, and the 40- and 41-piece solutions all contain congruent
+   pairs. This covers one family under one restriction; it is not a general bound.
+
+<img src="results/img/perfect_k42_9-10-5-3_cscc.png" width="420" alt="a 42-piece perfect Mondrian square (platers catalogue entry, rediscovered)">
 
 ## Verification
 
@@ -60,8 +46,8 @@ the code and of FLINT's exact factorisation.
 | Path | Contents |
 |---|---|
 | `results/LOWER_BOUND.md` | Lower-bound statement, completeness argument, table of runs |
-| `results/perfect_k*.txt` | Integer certificates (first line N, then `x0 y0 x1 y1` per rectangle) |
-| `results/img/` | Renderings of all perfect partitions |
+| `results/perfect_k*.txt` | Integer certificates of the rediscovered squares (first line N, then `x0 y0 x1 y1` per rectangle) |
+| `results/img/` | Renderings |
 | `EFFORTS.md` | Research log: every effort, including negative results |
 | `tools/gen.c` | Mosaic-floorplan generator (counts = Baxter numbers), dihedral symmetry reduction |
 | `tools/solve_fp.py` | Exact equal-area solver (rational shooting, factorisation, resultants) |
