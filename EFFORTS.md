@@ -163,3 +163,14 @@ E005 so far: the arm-length scans (24 base ±3, 25a base ±3, 42 family all star
 known squares, all with ω ≥ 5. Platers' 20 base sides and 27 catalogue entries all have ω ≥ 5 and contain 7·11,
 so ω ≤ 4 is still open as far as we can tell. Lesson: before claiming novelty, compare D4-normalised against every
 tiling file in the competing repos.
+
+## E006 — balance-search extension (2026-12-16) — 127 NEW irreducible perfect squares
+Independent implementation (tools/balance_explore.cpp) of the balance search described in platers/mondrian-problem
+perfect/Construction.md + catalogue/README.md. Validation: the realizer (tools/balance_realize.py) rebuilds all 27
+catalogue traces exactly. platers' documented run is cap 1e5, limit 80, seeds 70, depth 22 (10 s here).
+Runs: 20k/80/40/22, 100k/80/70/22 (only known + reducible), 1M/100/100/26 (41 new irreducible),
+10M/120/200/32 (1,280 candidates -> 127 new irreducible, 76 new reducible, 6 no board, 5 not perfect).
+Verification of all 127: check_partition.py and check_sweep.py (independent algorithms; C checker overflows here),
+novelty.irreducible and irreducible2 (independent), D4 + tile-set comparison with all 46 platers tiling files +
+Kim + ours, pairwise dedup. 39 tile counts have no previously published irreducible example. Not records
+(min k 57, min N 20,238,985,166,400, min omega 6). Logs: logs/e006_*.

@@ -1,9 +1,52 @@
-# Perfect Mondrian partitions: an independent check of recent results
+# Perfect Mondrian partitions: 127 new irreducible perfect squares, and an independent lower bound
 
 A *perfect Mondrian partition* cuts an N×N square into k rectangles with integer sides. All k rectangles have
-the same area, and no two are congruent.
+the same area, and no two are congruent. A partition is *irreducible* if no group of 2 to k−1 of its rectangles
+forms a rectangle; in particular, it is not a smaller perfect square with strips added.
 
-## What this repository contributes
+## New: 127 irreducible perfect Mondrian squares
+
+We found **127 new irreducible perfect Mondrian squares**, with 57 to 120 rectangles. As far as we can find, none
+has been published before. **For 39 of these piece counts, no irreducible perfect square was previously known:**
+k = 57, 69, 76, 79, 81–85, 87–95, 97, 98, 100, 101, 103–108 and 110–120. The full list, with sides and
+factorisations, is in [`results/new/INDEX.md`](results/new/INDEX.md), with renderings in
+[`results/img/new/`](results/img/new/).
+
+<img src="results/img/new/perfect_k57_N14572069319808000.png" width="520" alt="a new irreducible 57-piece perfect Mondrian square">
+
+*The new square with the fewest pieces: k = 57, side 14,572,069,319,808,000.*
+
+| Highlight | k | Side N |
+|---|---:|---|
+| Fewest pieces | 57 | 14,572,069,319,808,000 |
+| Smallest side | 69 | 20,238,985,166,400 |
+| Fewest distinct primes in the side (6) | 110 | 7,708,572,748,800,000 = 2¹³·3⁵·5⁵·7²·11³·19 |
+
+These are new examples, not records. The fewest pieces known is 24, and the smallest known side is 2,402,400; both
+are from [platers/mondrian-problem](https://github.com/platers/mondrian-problem).
+
+**How they were found.** We wrote an independent implementation of the "balance" search described by
+platers/mondrian-problem (`perfect/Construction.md`). Vertical cut positions become nodes and rectangles become
+edges, and two fragments, each with three exposed cut positions, are glued where their balances cancel. Their
+published catalogue of 27 irreducible squares came from one run with a denominator cap of 10⁵, at most 80 pieces,
+starting triples up to 70, and depth 22. We ran with a cap of 10⁷, up to 120 pieces, starting triples up to 200,
+and depth 32 ([`tools/balance_explore.cpp`](tools/balance_explore.cpp)). Each candidate network is then turned into
+an exact tiling through a planar embedding with face potentials ([`tools/balance_realize.py`](tools/balance_realize.py)).
+The same pipeline rebuilds all 27 catalogue squares exactly.
+
+**How they were verified.** Every one of the 127 squares:
+- passes two independent exact-integer checkers, which use different algorithms. `tools/check_partition.py`
+  checks grid coverage and overlaps; `tools/check_sweep.py` checks that each vertical slab stacks exactly from 0 to N.
+  Both check equal areas and that no two tiles are congruent.
+- passes two independent irreducibility tests (`tools/novelty.py`, `tools/irreducible2.py`).
+- differs, up to rotation and reflection and by tile-shape set, from every tiling published in
+  platers/mondrian-problem (all 46 tiling files, including the catalogue and the strip extensions) and in Ho Kim's
+  repository, and from every other square here.
+
+Platers' infinite irreducible family has 116H tiles, where H is a sufficiently large power of two, so it cannot
+contain any of these piece counts.
+
+## Earlier results
 
 1. **An independent check that no perfect partition uses 14 or fewer rectangles.** We generated every possible layout
    up to 14 pieces (414,499,438 layouts at k=14 alone, including layouts with 4-way crossings) and solved the
@@ -38,6 +81,9 @@ the code and of FLINT's exact factorisation.
 
 | Path | Contents |
 |---|---|
+| `results/new/` | **New irreducible squares**: certificates and `INDEX.md` |
+| `tools/balance_explore.cpp`, `tools/balance_realize.py` | Balance search and exact realization (E006) |
+| `tools/check_sweep.py`, `tools/irreducible2.py`, `tools/novelty.py` | Second checker, irreducibility tests, comparison with known tilings |
 | `results/LOWER_BOUND.md` | Lower-bound statement, completeness argument, table of runs |
 | `results/perfect_k*.txt` | Integer certificates of the rediscovered squares (first line N, then `x0 y0 x1 y1` per rectangle) |
 | `results/img/` | Renderings |
@@ -71,8 +117,9 @@ The pipeline was validated against the known real-sided classification. It finds
   Dec 2026): the first perfect Mondrian partition (42 pieces, side 1,366,041,600). It was found by OpenAI GPT-6.3 Astra and
   formalised in Lean by GPT-6.1 Terra. `data/kim42.txt` is extracted from its `exampleRects`, and our 42/43-piece family
   is built on its layout.
-- **[platers/mondrian-problem](https://github.com/platers/mondrian-problem)** (Dec 2026, developed with OpenAI GPT 6.3
-  Astra / Codex): the 24-piece perfect square (side 4,435,200), the claimed bound k ≥ 24, results on prime divisors and
+- **[platers/mondrian-problem](https://github.com/platers/mondrian-problem)** (MIT, Dec 2026, developed with OpenAI GPT 6.3
+  Astra / Codex): **the balance-search method our new squares come from** (we reimplemented it independently and ran
+  it past their published bounds), and the 24-piece perfect square (side 4,435,200), the claimed bound k ≥ 24, results on prime divisors and
   smallest sides. We used it for context and comparison. We independently re-checked its certificates with our own
   checkers, but did not copy its code or data into this repository.
 - **C. Dalfó, M. A. Fiol, N. López, A. Martínez-Pérez**, *Decompositions of a rectangle into non-congruent rectangles of

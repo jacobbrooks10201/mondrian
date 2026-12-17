@@ -32,7 +32,8 @@ if __name__ == '__main__':
     nmax = int(sys.argv[1]); allstarts = len(sys.argv) > 2 and sys.argv[2] == 'all'
     starts_list = list(itertools.product('cs', repeat=4)) if allstarts else [tuple(STARTS[n] for n in ('S1', 'S2', 'S3', 'S4'))]
     kmax = int(sys.argv[4]) if len(sys.argv) > 4 else 10**9
-    jobs = [(lens, st) for st in starts_list for lens in itertools.product(range(nmax + 1), repeat=4) if 15 + sum(lens) <= kmax]
+    kmin = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+    jobs = [(lens, st) for st in starts_list for lens in itertools.product(range(nmax + 1), repeat=4) if kmin <= 15 + sum(lens) <= kmax]
     print('variants', len(jobs), flush=True)
     t = time.time(); n = 0; nh = 0; npf = 0
     import collections; stat = collections.Counter()

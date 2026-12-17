@@ -1,0 +1,14 @@
+base data/catalogue/cat13.txt k 49 arms [4, 4, 3, 3, 3, 2] good seeds [11]
+variants 4800
+progress 500 19s
+progress 1000 31s
+progress 1500 46s
+progress 2000 61s
+HIT k=49 lens=(4, 4, 3, 3, 3, 2) seed=11 val=24/49 perfect=True omega=6 N=88793697484800 = 2^18*3^3*5^2*7^4*11*19
+PERFECT 49 (4, 4, 3, 3, 3, 2) 88793697484800 irreducible True known /home/jacob/math/mondrian/data/catalogue/cat13.txt /home/jacob/math/mondrian/scratch/e005/cands/c13_k49_4-4-3-3-3-2.txt
+progress 2500 136s
+progress 3000 143s
+progress 3500 212s
+progress 4000 235s
+progress 4500 386s
+done 4800 399s

@@ -1,0 +1,4 @@
+base data/catalogue/cat13.txt k 49 arms [4, 4, 3, 3, 3, 2] good seeds [11]
+variants 52920
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-3g76486t', '/mp-x4w1g3gq', '/mp-vuybkw_i', '/mp-7uqo91ix', '/mp-hcwvgc20', '/mp-h9r51s59'}
+  warnings.warn(

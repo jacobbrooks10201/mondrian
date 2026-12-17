@@ -1,0 +1,42 @@
+base data/catalogue/cat17.txt k 43 arms [16, 13, 4, 4, 2] good seeds [5, 25]
+variants 19845
+progress 500 12s
+progress 1000 27s
+progress 1500 46s
+progress 2000 69s
+progress 2500 91s
+progress 3000 110s
+progress 3500 133s
+progress 4000 160s
+progress 4500 191s
+progress 5000 210s
+progress 5500 232s
+progress 6000 259s
+progress 6500 292s
+progress 7000 320s
+progress 7500 344s
+progress 8000 371s
+progress 8500 403s
+progress 9000 437s
+progress 9500 461s
+HIT k=43 lens=(16, 13, 4, 4, 2) seed=-1 val=gen perfect=True omega=8 N=830815572787200 = 2^16*3^2*5^2*7^2*11^2*13*17*43
+PERFECT 43 (16, 13, 4, 4, 2) 830815572787200 irreducible True known /home/jacob/math/mondrian/data/catalogue/cat17.txt /home/jacob/math/mondrian/scratch/e005/cands/g17_k43_16-13-4-4-2.txt
+progress 10000 490s
+HIT k=44 lens=(16, 14, 4, 4, 2) seed=-1 val=gen perfect=True omega=7 N=77285169561600 = 2^18*3^2*5^2*7^2*11^2*13*17
+PERFECT 44 (16, 14, 4, 4, 2) 77285169561600 irreducible False known None /home/jacob/math/mondrian/scratch/e005/cands/g17_k44_16-14-4-4-2.txt
+progress 10500 522s
+progress 11000 562s
+progress 11500 590s
+progress 12000 619s
+progress 12500 650s
+progress 13000 687s
+progress 13500 727s
+progress 14000 756s
+progress 14500 790s
+progress 15000 825s
+progress 15500 869s
+progress 16000 893s
+progress 16500 920s
+progress 17000 949s
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-m9p54fey', '/mp-lxnwttte', '/mp-04f39adw', '/mp-xwi8ph4t', '/mp-e1lg3n3y', '/mp-802bf2gr'}
+  warnings.warn(

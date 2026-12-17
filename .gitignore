@@ -10,3 +10,7 @@ data/rep_k15.txt
 data/platers/
 *.rational.txt
 !data/rep_k*.txt.rational.txt
+tools/balance_explore
+data/e006/
+data/platers_all/
+data/catalogue/
