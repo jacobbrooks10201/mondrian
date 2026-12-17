@@ -3,13 +3,6 @@
 A *perfect Mondrian partition* cuts an N×N square into k rectangles with integer sides. All k rectangles have
 the same area, and no two are congruent.
 
-> **Correction (2026-12-16).** An earlier version of this README claimed "8 new perfect squares with 42 and 43 pieces".
-> **That was wrong: none of them is new.** Every 42-piece square we found is an exact entry in the catalogue of
-> [platers/mondrian-problem](https://github.com/platers/mondrian-problem) (`perfect/catalogue/irreducible.json`,
-> committed 2026-12-13). Every 43-piece square is one of those plus a single full-side strip; `catalogue/bases.csv`
-> lists side 4,195,699,200, for example. We had checked their repository for prior work but missed the catalogue.
-> An independent reviewer caught the error, and we confirmed it by comparing the tilings up to rotation and reflection.
-
 ## What this repository contributes
 
 1. **An independent check that no perfect partition uses 14 or fewer rectangles.** We generated every possible layout
