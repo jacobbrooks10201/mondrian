@@ -1,0 +1,12 @@
+.venv/
+external/
+scratch/
+__pycache__/
+tools/gen
+tools/check_partition
+data/fp_k*.txt
+data/rep_k14.txt
+data/rep_k15.txt
+data/platers/
+*.rational.txt
+!data/rep_k*.txt.rational.txt
