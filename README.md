@@ -42,10 +42,11 @@ These are new examples, not records. The smallest known perfect square uses 24 p
 2. **Up to 14 pieces, every equal-area tiling with rational sides is degenerate.** Ignore layouts where two pieces
    are forced to be congruent. Then each such tiling has a 4-way crossing that makes two pieces fit together into a
    rectangle, and those two pieces are congruent.
-3. **Within the family built around the 42-piece example, there is nothing below 42 pieces.** Across all start types
-   and staircase lengths up to 12, no variant with 41 or fewer pieces has a rational solution. Every rational hit has
-   band counts with a1+b1 and a2+b2 in {19, 20, 21}, which forces k between 40 and 44. The 40- and 41-piece hits all
-   contain congruent pairs.
+3. **Within the family built around the 42-piece example, nothing below 42 pieces is perfect.** We covered all start
+   types and staircase lengths up to 12, with the band heights restricted to whole numbers of pieces. Every rational
+   solution we found has band counts with a1+b1 and a2+b2 in {19, 20, 21}, which forces k between 40 and 44. The 40- and
+   41-piece solutions all contain congruent pairs. This is a negative result for one family under one heuristic, not a
+   general bound.
 
 ## Verification
 
