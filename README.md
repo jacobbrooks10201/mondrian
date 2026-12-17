@@ -58,8 +58,40 @@ SYMRED=1 tools/gen 13 > data/rep_k13.txt          # prints total = Baxter(13) = 
 The pipeline was validated against the known real-sided classification. It finds exactly one perfect real
 7-piece square, with side value (8+√19)/15 as in Dalfó et al., and exactly two proper 8-piece squares.
 
-## Credits
+## Sources and credits
 
-The 42-piece starting example is from [skyho0526/perfect-mondrian-partition](https://github.com/skyho0526/perfect-mondrian-partition)
-(Apache-2.0); `data/kim42.txt` is extracted from it. This work was done with Claude (Anthropic) running in Claude Code.
+**Prior work this builds on**
+- **Ho Kim, [skyho0526/perfect-mondrian-partition](https://github.com/skyho0526/perfect-mondrian-partition)** (Apache-2.0,
+  Dec 2026): the first perfect Mondrian partition (42 pieces, side 1,366,041,600). It was found by OpenAI GPT-6.3 Astra and
+  formalised in Lean by GPT-6.1 Terra. `data/kim42.txt` is extracted from its `exampleRects`, and our 42/43-piece family
+  is built on its layout.
+- **[platers/mondrian-problem](https://github.com/platers/mondrian-problem)** (Dec 2026, developed with OpenAI GPT 6.3
+  Astra / Codex): the 24-piece perfect square (side 4,435,200), the claimed bound k ≥ 24, results on prime divisors and
+  smallest sides. We used it for context and comparison. We independently re-checked its certificates with our own
+  checkers, but did not copy its code or data into this repository.
+- **C. Dalfó, M. A. Fiol, N. López, A. Martínez-Pérez**, *Decompositions of a rectangle into non-congruent rectangles of
+  equal area*, [arXiv:2007.09643](https://arxiv.org/abs/2007.09643): the real-sided classification for k ≤ 8 and the
+  bound k ≥ 9 for integer sides. Our pipeline was validated against it.
+- **C. Dalfó, M. A. Fiol, N. López**, *New results for the Mondrian art problem*, [arXiv:2007.09639](https://arxiv.org/abs/2007.09639):
+  non-existence conditions on the prime factorisation of N.
+- **N. García-Colín, D. Leemans, M. Müßig, É. Roldán**, *There is no perfect Mondrian partition for squares of side
+  lengths less than 1001*, [arXiv:2311.02385](https://arxiv.org/abs/2311.02385).
+- Background reading: **C. O'Kuhn, F. Slaughter**, [arXiv:2610.19193](https://arxiv.org/abs/2610.19193); **É. Roldán**,
+  [arXiv:2612.12915](https://arxiv.org/abs/2612.12915); **T. Garrison, C. Seiler, A. Semchankau**,
+  [arXiv:2609.01998](https://arxiv.org/abs/2609.01998).
+- The Mondrian art puzzle is due to **Gordon Hamilton** (2015).
+
+**Mathematical tools**
+- Mosaic floorplans are counted by the Baxter numbers: **B. Yao, H. Chen, C.-K. Cheng, R. Graham**, *Floorplan
+  representations: complexity and connections*, ACM TODAES 8 (2003). Our generator checks its totals against these numbers.
+- Generation by deleting the top-left room follows **S. Nakano**, *Enumerating floorplans with n rooms* (ISAAC 2001).
+
+**Software**
+- [FLINT](https://flintlib.org) via [python-flint](https://github.com/flintlib/python-flint) (exact factorisation and
+  resultants), [Pillow](https://python-pillow.org) (images), GCC.
+
+**This repository**
+- The computations, code and write-up were produced by Claude (Anthropic), running in Claude Code under the
+  direction of the repository owner. No human mathematician has reviewed them yet.
+
 Work in progress: the current effort is a perfect square whose side has only 3 or 4 distinct prime factors (see `EFFORTS.md`, E005).
