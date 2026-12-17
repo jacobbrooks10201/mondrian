@@ -1,0 +1,12 @@
+/home/jacob/math/mondrian/tools/plantri -pa -e20 9 0/4 
+93 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e20 10 0/4 
+1244 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e20 11 0/4 
+6787 polytopes written to stdout; cpu=0.11 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e20 9 0/4 
+93 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e20 10 0/4 
+1244 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e20 11 0/4 
+6787 polytopes written to stdout; cpu=0.11 sec

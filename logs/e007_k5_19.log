@@ -1,0 +1,15 @@
+k=5 exact_solutions=0 graphs=1 unresolved=0 distinct=0 choices=6 
+k=6 exact_solutions=0 graphs=0 unresolved=0 distinct=0 choices=0 
+k=7 exact_solutions=8 graphs=1 unresolved=0 distinct=0 choices=8 
+k=8 exact_solutions=0 graphs=1 unresolved=0 distinct=0 choices=9 
+k=9 exact_solutions=0 graphs=2 unresolved=0 distinct=0 choices=20 
+k=10 exact_solutions=3 graphs=2 unresolved=0 distinct=0 choices=22 
+k=11 exact_solutions=24 graphs=10 unresolved=0 distinct=0 choices=120 
+k=12 exact_solutions=5 graphs=11 unresolved=0 distinct=0 choices=143 
+k=13 exact_solutions=12 graphs=50 unresolved=0 distinct=0 choices=700 
+k=14 exact_solutions=8 graphs=79 unresolved=0 distinct=0 choices=1185 
+k=15 exact_solutions=40 graphs=372 unresolved=0 distinct=0 choices=5952 
+k=16 exact_solutions=37 graphs=671 unresolved=0 distinct=0 choices=11407 
+k=17 exact_solutions=120 graphs=3417 unresolved=0 distinct=0 choices=61506 
+k=18 exact_solutions=100 graphs=6692 unresolved=0 distinct=0 choices=127148 
+k=19 exact_solutions=261 graphs=34667 unresolved=0 distinct=0 choices=693340 

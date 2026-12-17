@@ -1,0 +1,2 @@
+k=20 exact_solutions=374 graphs=72405 singular_retries=25870 unresolved=0 distinct=0 choices=1520505  299s
+k=21 exact_solutions=871 graphs=377049 singular_retries=131076 unresolved=0 distinct=0 choices=8295078  2190s

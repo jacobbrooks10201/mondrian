@@ -1,0 +1,1 @@
+k=18 graphs=2093 choices=39767 residue_solutions=10535 lifted=9571 offgrid=9543 exact_solutions=28 distinct=0 singular_retries=755 unresolved=0 dfs_nodes=10968839

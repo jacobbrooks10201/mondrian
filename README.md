@@ -1,4 +1,4 @@
-# Perfect Mondrian partitions: 127 new irreducible perfect squares, and an independent lower bound
+# Perfect Mondrian partitions: 127 new irreducible perfect squares, and an independent check that the minimum is 24
 
 A *perfect Mondrian partition* cuts an N×N square into k rectangles with integer sides. All k rectangles have
 the same area, and no two are congruent. A partition is *irreducible* if no group of 2 to k−1 of its rectangles
@@ -46,13 +46,37 @@ The same pipeline rebuilds all 27 catalogue squares exactly.
 Platers' infinite irreducible family has 116H tiles, where H is a sufficiently large power of two, so it cannot
 contain any of these piece counts.
 
+## Independent check: the minimum is 24 pieces
+
+We re-checked, with our own solver, that **no perfect Mondrian square has fewer than 24 rectangles**. Since a
+24-piece one exists, the minimum is exactly 24. This result was first claimed by
+[platers/mondrian-problem](https://github.com/platers/mondrian-problem). Our run is an independent reproduction,
+not a new theorem.
+
+- **Method.** We follow their reduction, re-derived in our own words. A tiling becomes a planar graph whose edges
+  satisfy a balance equation. A smallest counterexample would be a 3-connected graph with k+1 edges, and plantri
+  lists all such graphs. For every graph and every choice of distinguished edge, the solver finds all solutions mod
+  a prime, lifts them to exact rationals, and checks them with exact integers.
+- **Result.** We searched every k ≤ 23: 5.6 million graphs and 132 million edge choices. Every exact solution
+  repeats a length, so none gives a perfect square. No case was left unresolved. The k = 23 run took 7 h 20 min
+  on 4 cores.
+- **Agreement with platers.** Graph and edge-choice counts match theirs exactly (as a total for k ≤ 19, and
+  separately for each k from 20 to 23). The number of singular cases, which need a second prime, matches one of
+  their recorded runs at each k from 20 to 23. Their solution lists for k ≤ 21 (1,863 solutions) match ours one
+  for one.
+- **Controls.** The solver recovers the exact cut positions of the known 24-, 25- and 26-piece squares.
+
+What it depends on: plantri's enumeration being complete, the reduction argument, and one Lean-checked lemma from
+platers (`Perfect.Rows.denominator`). Our solver code is independent of theirs. Write-up:
+[`results/MINIMUM.md`](results/MINIMUM.md).
+
 ## Earlier results
 
 1. **An independent check that no perfect partition uses 14 or fewer rectangles.** We generated every possible layout
    up to 14 pieces (414,499,438 layouts at k=14 alone, including layouts with 4-way crossings) and solved the
    equal-area equations exactly for each one. None has a solution with integer sides and no congruent pair.
-   This is weaker than the k ≥ 24 claimed by [platers/mondrian-problem](https://github.com/platers/mondrian-problem).
-   It uses a different method, though, so it independently confirms part of that claim, which has not been reviewed.
+   This is weaker than the k ≥ 24 check above. It uses a different method, though (floorplan enumeration rather
+   than graphs), so it confirms the small cases a second way.
    The previously published bound was k ≥ 9 (Dalfó et al., arXiv 2007.09643).
    Details: [`results/LOWER_BOUND.md`](results/LOWER_BOUND.md).
 2. **Up to 14 pieces, every equal-area tiling with rational sides is degenerate.** Ignore layouts where two pieces
@@ -74,8 +98,8 @@ contain any of these piece counts.
 
 Every claimed partition was checked by two independent exact-integer checkers (Python bigints and C 128-bit).
 The checks cover: equal areas, containment, no overlaps, full coverage, and all pairs non-congruent.
-**Nothing here has been peer reviewed.** The lower bound is a computer proof, and it relies on the correctness of
-the code and of FLINT's exact factorisation.
+**Nothing here has been peer reviewed.** The lower bounds are computer proofs. They rely on the correctness of the
+code, of FLINT's exact factorisation (k ≤ 14), and of plantri and GMP (k ≤ 23).
 
 ## Where things are
 
@@ -84,6 +108,10 @@ the code and of FLINT's exact factorisation.
 | `results/new/` | **New irreducible squares**: certificates and `INDEX.md` |
 | `tools/balance_explore.cpp`, `tools/balance_realize.py` | Balance search and exact realization (E006) |
 | `tools/check_sweep.py`, `tools/irreducible2.py`, `tools/novelty.py` | Second checker, irreducibility tests, comparison with known tilings |
+| `results/MINIMUM.md` | Independent check that the minimum is 24: reduction, completeness argument, validation, results |
+| `tools/recip_solve.cpp`, `tools/recip_fast.cpp`, `tools/run_recip.sh` | Reference and fast solvers for the minimum check, and the plantri driver |
+| `tools/seamgraph.py` | Converts a tiling to its graph (used for the positive controls) |
+| `data/e007/` | Every exact solution found for k ≤ 23 (all repeat a length) |
 | `results/LOWER_BOUND.md` | Lower-bound statement, completeness argument, table of runs |
 | `results/perfect_k*.txt` | Integer certificates of the rediscovered squares (first line N, then `x0 y0 x1 y1` per rectangle) |
 | `results/img/` | Renderings |
@@ -107,7 +135,14 @@ SYMRED=1 tools/gen 13 > data/rep_k13.txt          # prints total = Baxter(13) = 
 .venv/bin/python tools/run_file.py data/rep_k13.txt 13
 ```
 
-The pipeline was validated against the known real-sided classification. It finds exactly one perfect real
+Minimum check (needs GMP and [plantri](https://users.cecs.anu.edu.au/~bdm/plantri/) 5.8, built as `tools/plantri`):
+
+```sh
+g++ -O3 -march=native -std=c++17 -o tools/recip_fast tools/recip_fast.cpp -lgmpxx -lgmp
+SOLVER=recip_fast tools/run_recip.sh 22 4 data/e007/k22   # about 40 min on 4 cores; k = 23 about 7 h
+```
+
+The floorplan pipeline was validated against the known real-sided classification. It finds exactly one perfect real
 7-piece square, with side value (8+√19)/15 as in Dalfó et al., and exactly two proper 8-piece squares.
 
 ## Sources and credits
@@ -120,7 +155,8 @@ The pipeline was validated against the known real-sided classification. It finds
 - **[platers/mondrian-problem](https://github.com/platers/mondrian-problem)** (MIT, Dec 2026, developed with OpenAI GPT 6.3
   Astra / Codex): **the balance-search method our new squares come from** (we reimplemented it independently and ran
   it past their published bounds), and the 24-piece perfect square (side 4,435,200), the claimed bound k ≥ 24, results on prime divisors and
-  smallest sides. We used it for context and comparison. We independently re-checked its certificates with our own
+  smallest sides. It is also the source of **the reduction and the Lean lemma `Perfect.Rows.denominator` that our
+  minimum check uses**, and of the recorded counts we compare against. We used it for context and comparison. We independently re-checked its certificates with our own
   checkers, but did not copy its code or data into this repository.
 - **C. Dalfó, M. A. Fiol, N. López, A. Martínez-Pérez**, *Decompositions of a rectangle into non-congruent rectangles of
   equal area*, [arXiv:2007.09643](https://arxiv.org/abs/2007.09643): the real-sided classification for k ≤ 8 and the
@@ -135,13 +171,16 @@ The pipeline was validated against the known real-sided classification. It finds
 - The Mondrian art puzzle is due to **Gordon Hamilton** (2015).
 
 **Mathematical tools**
+- **plantri**, by **G. Brinkmann and B. D. McKay**, *Fast generation of planar graphs*, MATCH Commun. Math. Comput.
+  Chem. 58 (2007) 323–357 ([plantri](https://users.cecs.anu.edu.au/~bdm/plantri/)), generates the graphs for the
+  minimum check. It is not redistributed here.
 - Mosaic floorplans are counted by the Baxter numbers: **B. Yao, H. Chen, C.-K. Cheng, R. Graham**, *Floorplan
   representations: complexity and connections*, ACM TODAES 8 (2003). Our generator checks its totals against these numbers.
 - Generation by deleting the top-left room follows **S. Nakano**, *Enumerating floorplans with n rooms* (ISAAC 2001).
 
 **Software**
 - [FLINT](https://flintlib.org) via [python-flint](https://github.com/flintlib/python-flint) (exact factorisation and
-  resultants), [Pillow](https://python-pillow.org) (images), GCC.
+  resultants), [Pillow](https://python-pillow.org) (images), [GMP](https://gmplib.org) (exact lifting in the minimum check), GCC.
 
 **This repository**
 - The computations, code and write-up were produced by Claude (Anthropic), running in Claude Code under the

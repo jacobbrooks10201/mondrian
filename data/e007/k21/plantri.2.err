@@ -1,0 +1,6 @@
+/home/jacob/math/mondrian/tools/plantri -pa -e22 10 2/4 
+1232 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e22 11 2/4 
+22762 polytopes written to stdout; cpu=0.08 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e22 12 2/4 
+69815 polytopes written to stdout; cpu=1.52 sec

@@ -14,3 +14,7 @@ tools/balance_explore
 data/e006/
 data/platers_all/
 data/catalogue/
+tools/plantri
+tools/recip_solve
+tools/recip_fast
+tools/recip_solve_ps

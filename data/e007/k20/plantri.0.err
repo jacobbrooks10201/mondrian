@@ -1,0 +1,6 @@
+/home/jacob/math/mondrian/tools/plantri -pa -e21 9 0/4 
+21 triangulations written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e21 10 0/4 
+1204 polytopes written to stdout; cpu=0.00 sec
+/home/jacob/math/mondrian/tools/plantri -pa -e21 11 0/4 
+16932 polytopes written to stdout; cpu=0.11 sec

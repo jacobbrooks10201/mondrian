@@ -174,3 +174,18 @@ Verification of all 127: check_partition.py and check_sweep.py (independent algo
 novelty.irreducible and irreducible2 (independent), D4 + tile-set comparison with all 46 platers tiling files +
 Kim + ours, pairwise dedup. 39 tile counts have no previously published irreducible example. Not records
 (min k 57, min N 20,238,985,166,400, min omega 6). Logs: logs/e006_*.
+
+## E007 — independent proof that the minimum is 24 (started 2026-12-16)
+Reduction of platers (Layouts.md) re-derived in results/MINIMUM.md; it relies on plantri 5.8 and the Lean lemma
+Perfect.Rows.denominator (statement read, no sorry). Own solver tools/recip_solve.cpp (reference) and
+tools/recip_fast.cpp (bitmask/table, identical output). A sign bug in forced propagation (x_u = x_i + 1/need)
+was caught by the positive control (24-piece seam graph gave 0 solutions) and fixed before any run was used.
+Validation: positive controls 24/25/26 recover the true potentials; k<=19 618 repeated solutions identical to
+platers repeated.txt; k=20 374 identical to hits20; k=21 871 identical to hits21 (exact rationals).
+Results so far: k = 5..21 no solution with distinct lengths, 0 unresolved. k=22, 23 running (fast solver).
+k=22 done 2392s: 822,788 graphs, 18,924,124 choices, 1070 repeated, 0 distinct, 0 unresolved (matches platers graph/choice counts)
+k=23 done 26418s (2026-12-17 05:08): 4,280,533 graphs, 102,732,792 choices, 2,459 repeated, 0 distinct, 0 unresolved,
+1,476,259 singular retries. Graph counts per V (233/79,773/1,263,032/2,937,495), choice counts and singular counts all
+identical to platers run23.txt (k=22 singular 290,575 identical to records.txt too).
+RESULT E007: independent reproduction of minimum k = 24 (C_k empty for k <= 23). Not a new theorem; not reviewed.
+Shared dependencies: plantri 5.8, Lean lemma Perfect.Rows.denominator, platers' reduction (re-derived). Write-up: results/MINIMUM.md.
